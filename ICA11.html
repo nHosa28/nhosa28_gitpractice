@@ -1,0 +1,50 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Who's that pokemon</title>
+</head>
+<body>
+    <h1>Whos that pokemon?!</h1>
+    <button class="apicall">Who's that pokemon</button>
+
+    <div id="showpip">
+
+    </div>
+    <script>
+        const btn = document.querySelector('.apicall');
+        const showpip = document.getElementById('showpip');
+        
+        async function fetchPiplup() {
+            try {
+                const response = await fetch("https://pokeapi.co/api/v2/pokemon/piplup");
+                if (!response.ok) {
+                    throw new Error(`there was a http error: ${response.status}`);
+                }
+                piplup = await response.json();
+                console.log('got piplup')
+                showPiplup(piplup);
+            } 
+            catch (error) {
+                console.error("couldnt fetch:", error);
+                showpip.textContent = 'no pip today :/'
+            }
+        }
+        function showPiplup(data){
+            const types = data.types.map(t => t.type.name).join(", ");
+            const weight = data.weight / 10;
+            const height = data.height;
+            showpip.innerHTML = `
+                <img src="${data.sprites.front_shiny}">
+                <h2>${data.name}</h2>
+                <p><strong>Type: </strong>${types}</p>
+                <p><strong>Weight: </strong>${weight} kg</p>
+                <p><strong>Height: </strong>${height} ft</p>
+            `;
+        }
+
+        
+        btn.addEventListener('click', fetchPiplup);
+    </script>
+</body>
+</html>
